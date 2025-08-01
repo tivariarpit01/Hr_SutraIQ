@@ -20,9 +20,9 @@ export default function EmployeeProfilePage({ params }: { params: { id: string }
   return (
       <div className="flex min-h-screen w-full">
         <SidebarNav />
-        <div className="flex flex-1 flex-col sm:gap-4 sm:py-4 sm:pl-14">
+        <div className="flex flex-1 flex-col">
            <Header />
-            <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
+            <main className="flex-1 items-start gap-4 p-4 sm:px-6 sm:py-4 md:gap-8">
                 <Card>
                 <CardContent className="pt-6 flex flex-col md:flex-row items-center gap-6">
                     <Avatar className="h-24 w-24">
@@ -40,7 +40,7 @@ export default function EmployeeProfilePage({ params }: { params: { id: string }
                 </CardContent>
                 </Card>
 
-                <Tabs defaultValue="profile">
+                <Tabs defaultValue="profile" className="mt-6">
                 <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="profile">Profile Details</TabsTrigger>
                     <TabsTrigger value="financials">Salary & Financials</TabsTrigger>
