@@ -10,10 +10,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Menu, Mountain, Package2, Users, Calendar, PanelLeft, Search, Bell, Wallet, BarChart, Settings, LayoutDashboard } from 'lucide-react';
+import { Menu, Mountain, Users, Calendar, Search, Bell, Wallet, BarChart, Settings, LayoutDashboard, PanelLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { SidebarTrigger, useSidebar } from '../ui/sidebar';
+import { useSidebar } from '../ui/sidebar';
 import { Input } from '../ui/input';
 
 function getPageTitle(pathname: string): string {
@@ -29,17 +29,11 @@ function getPageTitle(pathname: string): string {
 export default function Header() {
   const pathname = usePathname();
   const pageTitle = getPageTitle(pathname);
-  const { isMobile } = useSidebar();
+  const { toggleSidebar } = useSidebar();
 
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 py-2">
-        <SidebarTrigger className="md:hidden" />
-         {!isMobile && (
-          <div className="flex items-center gap-4">
-            <SidebarTrigger className="hidden md:flex" />
-          </div>
-        )}
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
         <Sheet>
             <SheetTrigger asChild>
               <Button size="icon" variant="outline" className="sm:hidden">
@@ -101,6 +95,15 @@ export default function Header() {
               </nav>
             </SheetContent>
           </Sheet>
+      <Button
+          variant="outline"
+          size="icon"
+          className="hidden h-8 w-8 sm:flex"
+          onClick={toggleSidebar}
+        >
+          <PanelLeft className="h-4 w-4" />
+          <span className="sr-only">Toggle Menu</span>
+        </Button>
       <div className='hidden md:block'>
         <h1 className="text-xl font-semibold md:text-2xl">{pageTitle}</h1>
       </div>

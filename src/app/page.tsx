@@ -18,14 +18,14 @@ export default function DashboardPage() {
     <SidebarProvider>
       <div className="flex min-h-screen w-full flex-col bg-muted/40">
         <SidebarNav />
-        <main className="flex flex-1 flex-col gap-4 p-4 sm:px-6 sm:py-0 md:gap-8 lg:pl-72">
-          <Header />
-          <div className="grid flex-1 grid-cols-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8 lg:grid-cols-3">
+        <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
+           <Header />
+           <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8 lg:grid-cols-3 xl:grid-cols-3">
             <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">
               <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Total Employees</CardTitle>
+                    <CardTitle>Total Employees</CardTitle>
                     <Users className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
@@ -35,7 +35,7 @@ export default function DashboardPage() {
                 </Card>
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Today's Attendance</CardTitle>
+                    <CardTitle>Today's Attendance</CardTitle>
                     <UserCheck className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
@@ -45,7 +45,7 @@ export default function DashboardPage() {
                 </Card>
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Total Payroll (Monthly)</CardTitle>
+                    <CardTitle>Total Payroll (Monthly)</CardTitle>
                     <DollarSign className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
@@ -55,7 +55,7 @@ export default function DashboardPage() {
                 </Card>
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Attrition Rate</CardTitle>
+                    <CardTitle>Attrition Rate</CardTitle>
                     <TrendingUp className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
@@ -83,11 +83,11 @@ export default function DashboardPage() {
                 </Card>
               </div>
             </div>
-            <div className="lg:col-span-1">
+            <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-1">
               <AIInsights employees={employees} />
             </div>
-          </div>
-        </main>
+          </main>
+        </div>
       </div>
     </SidebarProvider>
   );

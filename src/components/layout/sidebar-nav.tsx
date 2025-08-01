@@ -24,7 +24,7 @@ const SidebarNav = () => {
   ];
   
   return (
-    <Sidebar side="left" variant="sidebar" collapsible="icon" className="group/sidebar hidden peer-data-[variant=inset]:rounded-xl md:flex data-[state=collapsed]:hidden sm:data-[state=collapsed]:flex">
+    <Sidebar className="hidden lg:flex">
       <SidebarHeader>
         <Link href="/" className="flex items-center gap-2">
             <Mountain className="h-6 w-6 text-primary" />
