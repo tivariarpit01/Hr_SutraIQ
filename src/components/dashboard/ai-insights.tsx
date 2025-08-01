@@ -62,15 +62,15 @@ export default function AIInsights({ employees }: { employees: Employee[] }) {
   };
 
   return (
-    <Card>
+    <Card className="h-full flex flex-col">
       <CardHeader>
         <div className="flex items-center gap-2">
             <BrainCircuit className="h-6 w-6 text-primary" />
             <CardTitle>Intelligent Insights</CardTitle>
         </div>
-        <CardDescription>Get AI-powered workflow suggestions to improve employee productivity.</CardDescription>
+        <CardDescription>AI-powered workflow suggestions to improve productivity.</CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-6 md:grid-cols-2">
+      <CardContent className="flex-1 flex flex-col gap-6">
         <div className="space-y-4">
           <div>
             <Label htmlFor="employee-select">Select Employee</Label>
@@ -103,8 +103,8 @@ export default function AIInsights({ employees }: { employees: Employee[] }) {
             </div>
           </div>
         </div>
-        <div className="rounded-lg border border-dashed bg-secondary p-4">
-          <h3 className="text-lg font-semibold mb-2">Suggestions</h3>
+        <div className="flex-1 rounded-lg border border-dashed bg-secondary p-4 flex flex-col justify-center">
+          
           {isLoading ? (
              <div className="space-y-2">
                 <Skeleton className="h-4 w-full" />
@@ -113,23 +113,26 @@ export default function AIInsights({ employees }: { employees: Employee[] }) {
                 <Skeleton className="h-4 w-4/6" />
               </div>
           ) : suggestions ? (
-            <ul className="space-y-2">
-              {suggestions.suggestions.map((s, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm">
-                  <Lightbulb className="h-4 w-4 mt-0.5 shrink-0 text-accent" />
-                  <span>{s}</span>
-                </li>
-              ))}
-            </ul>
+             <div>
+                <h3 className="text-lg font-semibold mb-2">Suggestions</h3>
+                <ul className="space-y-2">
+                {suggestions.suggestions.map((s, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm">
+                    <Lightbulb className="h-4 w-4 mt-0.5 shrink-0 text-accent" />
+                    <span>{s}</span>
+                    </li>
+                ))}
+                </ul>
+            </div>
           ) : (
-            <div className="text-center text-muted-foreground py-6">
+            <div className="text-center text-muted-foreground">
                 <p>Suggestions will appear here once you run the analysis.</p>
             </div>
           )}
         </div>
       </CardContent>
       <CardFooter>
-        <Button onClick={handleSubmit} disabled={isLoading}>
+        <Button onClick={handleSubmit} disabled={isLoading} className="w-full">
           {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Generate Insights
         </Button>

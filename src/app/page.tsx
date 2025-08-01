@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Briefcase, CalendarDays, DollarSign, Users } from 'lucide-react';
 import TeamChart from '@/components/dashboard/team-chart';
 import AttendanceChart from '@/components/dashboard/attendance-chart';
@@ -11,7 +11,7 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Active Employees</CardTitle>
@@ -53,27 +53,29 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Card className="col-span-1">
-          <CardHeader>
-            <CardTitle>Team Growth</CardTitle>
-          </CardHeader>
-          <CardContent className="pl-2">
-            <TeamChart />
-          </CardContent>
-        </Card>
-        <Card className="col-span-1">
-          <CardHeader>
-            <CardTitle>Weekly Attendance</CardTitle>
-          </CardHeader>
-          <CardContent className="pl-2">
-            <AttendanceChart />
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <div className="xl:col-span-2 grid gap-6">
+             <Card>
+              <CardHeader>
+                <CardTitle>Team Growth</CardTitle>
+              </CardHeader>
+              <CardContent className="pl-2">
+                <TeamChart />
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Weekly Attendance</CardTitle>
+              </CardHeader>
+              <CardContent className="pl-2">
+                <AttendanceChart />
+              </CardContent>
+            </Card>
+        </div>
+        <div className="xl:col-span-1">
+             <AIInsights employees={employees} />
+        </div>
       </div>
-      
-      <AIInsights employees={employees} />
     </div>
   );
 }
