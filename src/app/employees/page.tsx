@@ -9,6 +9,7 @@ import { PlusCircle } from 'lucide-react';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import SidebarNav from '@/components/layout/sidebar-nav';
 import Header from '@/components/layout/header';
+import { format } from 'date-fns';
 
 export default function EmployeesPage() {
   const employees = getEmployees();
@@ -38,7 +39,7 @@ export default function EmployeesPage() {
                   <TableRow>
                     <TableHead>Employee</TableHead>
                     <TableHead>Designation</TableHead>
-                    <TableHead className="hidden md:table-cell">Department</TableHead>
+                    <TableHead className="hidden md:table-cell">Joining Date</TableHead>
                     <TableHead>Status</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -47,17 +48,19 @@ export default function EmployeesPage() {
                     <TableRow key={employee.id}>
                       <TableCell>
                         <Link href={`/employees/${employee.id}`} className="flex items-center gap-3 group">
-                          <Avatar>
+                          <Avatar className="h-9 w-9">
                               <AvatarImage src={employee.avatarUrl} alt={employee.fullName} data-ai-hint="profile picture" />
                               <AvatarFallback>{employee.fullName.charAt(0)}</AvatarFallback>
                           </Avatar>
-                          <span className="font-medium group-hover:underline">{employee.fullName}</span>
+                          <div className="font-medium group-hover:underline">{employee.fullName}</div>
                         </Link>
                       </TableCell>
                       <TableCell>{employee.designation}</TableCell>
-                      <TableCell className="hidden md:table-cell">{employee.department}</TableCell>
+                      <TableCell className="hidden md:table-cell">
+                        {format(new Date(employee.dateOfJoining), 'MMM d, yyyy')}
+                      </TableCell>
                       <TableCell>
-                        <Badge variant={employee.status === 'Active' ? 'default' : 'secondary'} className={employee.status === 'Active' ? 'bg-green-500/20 text-green-700 border-green-500/30' : ''}>
+                        <Badge variant={employee.status === 'Active' ? 'default' : 'secondary'} className={employee.status === 'Active' ? 'bg-green-100 text-green-800 border-green-200' : 'bg-gray-100 text-gray-800 border-gray-200'}>
                           {employee.status}
                         </Badge>
                       </TableCell>

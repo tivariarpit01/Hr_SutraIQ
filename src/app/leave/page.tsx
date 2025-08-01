@@ -16,11 +16,11 @@ export default function LeavePage() {
   const getBadgeVariant = (status: 'Pending' | 'Approved' | 'Rejected') => {
     switch (status) {
       case 'Approved':
-        return 'bg-green-500/20 text-green-700 border-green-500/30 hover:bg-green-500/30';
+        return 'bg-green-100 text-green-800 border-green-200 hover:bg-green-100/80';
       case 'Pending':
-        return 'bg-yellow-500/20 text-yellow-700 border-yellow-500/30 hover:bg-yellow-500/30';
+        return 'bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-100/80';
       case 'Rejected':
-        return 'bg-red-500/20 text-red-700 border-red-500/30 hover:bg-red-500/30';
+        return 'bg-red-100 text-red-800 border-red-200 hover:bg-red-100/80';
       default:
         return 'secondary';
     }
@@ -66,7 +66,7 @@ export default function LeavePage() {
                         {format(new Date(request.startDate), 'MMM d, yyyy')} - {format(new Date(request.endDate), 'MMM d, yyyy')}
                       </TableCell>
                       <TableCell className="hidden md:table-cell">{request.leaveType}</TableCell>
-                      <TableCell className="max-w-xs truncate">{request.reason}</TableCell>
+                      <TableCell className="max-w-[200px] truncate">{request.reason}</TableCell>
                       <TableCell>
                         <Badge className={getBadgeVariant(request.status)}>
                           {request.status}

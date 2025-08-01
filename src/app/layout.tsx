@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import SidebarNav from '@/components/layout/sidebar-nav';
-import Header from '@/components/layout/header';
 
 export const metadata: Metadata = {
   title: 'SutraHQ - Employee Management System',
