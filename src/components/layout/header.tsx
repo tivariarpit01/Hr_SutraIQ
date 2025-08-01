@@ -10,10 +10,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Menu, Mountain, Package2, Users, Calendar, PanelLeft, Search, Bell, Wallet, BarChart, Settings } from 'lucide-react';
+import { Menu, Mountain, Package2, Users, Calendar, PanelLeft, Search, Bell, Wallet, BarChart, Settings, LayoutDashboard } from 'lucide-react';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { SidebarTrigger } from '../ui/sidebar';
+import { SidebarTrigger, useSidebar } from '../ui/sidebar';
 import { Input } from '../ui/input';
 
 function getPageTitle(pathname: string): string {
@@ -29,10 +29,17 @@ function getPageTitle(pathname: string): string {
 export default function Header() {
   const pathname = usePathname();
   const pageTitle = getPageTitle(pathname);
+  const { isMobile } = useSidebar();
+
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 py-2">
         <SidebarTrigger className="md:hidden" />
+         {!isMobile && (
+          <div className="flex items-center gap-4">
+            <SidebarTrigger className="hidden md:flex" />
+          </div>
+        )}
         <Sheet>
             <SheetTrigger asChild>
               <Button size="icon" variant="outline" className="sm:hidden">
@@ -53,7 +60,7 @@ export default function Header() {
                   href="/"
                   className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
                 >
-                  <Package2 className="h-5 w-5" />
+                  <LayoutDashboard className="h-5 w-5" />
                   Dashboard
                 </Link>
                 <Link
@@ -71,14 +78,14 @@ export default function Header() {
                   Attendance
                 </Link>
                 <Link
-                  href="#"
+                  href="/salary"
                   className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
                 >
                    <Wallet className="h-5 w-5" />
                   Salary & Accounts
                 </Link>
                 <Link
-                  href="#"
+                  href="/reports"
                   className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
                 >
                    <BarChart className="h-5 w-5" />
