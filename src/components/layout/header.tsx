@@ -95,7 +95,7 @@ export default function Header() {
               </nav>
             </SheetContent>
           </Sheet>
-      <Button
+        <Button
           variant="outline"
           size="icon"
           className="hidden h-8 w-8 sm:flex"
