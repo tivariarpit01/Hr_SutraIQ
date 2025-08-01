@@ -7,7 +7,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { LeaveRequestForm } from '@/components/leave/leave-request-form';
-import { SidebarProvider } from '@/components/ui/sidebar';
 import SidebarNav from '@/components/layout/sidebar-nav';
 import Header from '@/components/layout/header';
 
@@ -28,7 +27,6 @@ export default function LeavePage() {
   };
 
   return (
-    <SidebarProvider>
       <div className="flex min-h-screen w-full">
         <SidebarNav />
         <div className="flex flex-1 flex-col sm:gap-4 sm:py-4 sm:pl-14">
@@ -83,6 +81,5 @@ export default function LeavePage() {
           </main>
          </div>
       </div>
-    </SidebarProvider>
   );
 }

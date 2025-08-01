@@ -5,7 +5,6 @@ import DepartmentHeadcountChart from '@/components/dashboard/department-chart';
 import AttendanceChart from '@/components/dashboard/attendance-chart';
 import AIInsights from '@/components/dashboard/ai-insights';
 import { getEmployees } from '@/lib/data';
-import { SidebarProvider } from '@/components/ui/sidebar';
 import SidebarNav from '@/components/layout/sidebar-nav';
 import Header from '@/components/layout/header';
 
@@ -16,7 +15,6 @@ export default function DashboardPage() {
   const attritionRate = 5; // Mock data
 
   return (
-    <SidebarProvider>
       <div className="flex min-h-screen w-full">
         <SidebarNav />
         <div className="flex flex-1 flex-col sm:gap-4 sm:py-4 sm:pl-14">
@@ -98,6 +96,5 @@ export default function DashboardPage() {
            </main>
         </div>
       </div>
-    </SidebarProvider>
   );
 }

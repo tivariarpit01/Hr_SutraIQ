@@ -7,7 +7,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlusCircle } from 'lucide-react';
-import { SidebarProvider } from '@/components/ui/sidebar';
 import SidebarNav from '@/components/layout/sidebar-nav';
 import Header from '@/components/layout/header';
 import { format } from 'date-fns';
@@ -16,7 +15,6 @@ export default function EmployeesPage() {
   const employees = getEmployees();
 
   return (
-     <SidebarProvider>
       <div className="flex min-h-screen w-full">
         <SidebarNav />
         <div className="flex flex-1 flex-col sm:gap-4 sm:py-4 sm:pl-14">
@@ -75,6 +73,5 @@ export default function EmployeesPage() {
            </main>
           </div>
       </div>
-    </SidebarProvider>
   );
 }
