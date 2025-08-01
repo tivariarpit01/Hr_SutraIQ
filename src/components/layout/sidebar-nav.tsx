@@ -10,7 +10,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, Users, Calendar, Settings, LifeBuoy, LogOut, Mountain } from 'lucide-react';
+import { LayoutDashboard, Users, Calendar, Settings, LifeBuoy, LogOut, Mountain, Wallet, BarChart } from 'lucide-react';
 
 const SidebarNav = () => {
   const pathname = usePathname();
@@ -18,7 +18,9 @@ const SidebarNav = () => {
   const menuItems = [
     { href: '/', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/employees', label: 'Employees', icon: Users },
-    { href: '/leave', label: 'Leave', icon: Calendar },
+    { href: '/leave', label: 'Attendance', icon: Calendar },
+    { href: '/salary', label: 'Salary & Accounts', icon: Wallet },
+    { href: '/reports', label: 'Reports', icon: BarChart },
   ];
   
   return (

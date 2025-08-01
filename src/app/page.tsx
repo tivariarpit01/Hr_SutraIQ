@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Briefcase, CalendarDays, DollarSign, Users } from 'lucide-react';
-import TeamChart from '@/components/dashboard/team-chart';
+import { Briefcase, CalendarDays, DollarSign, Users, TrendingUp, UserCheck } from 'lucide-react';
+import DepartmentHeadcountChart from '@/components/dashboard/department-chart';
 import AttendanceChart from '@/components/dashboard/attendance-chart';
 import AIInsights from '@/components/dashboard/ai-insights';
 import { getEmployees } from '@/lib/data';
@@ -11,6 +11,8 @@ import Header from '@/components/layout/header';
 export default function DashboardPage() {
   const employees = getEmployees();
   const totalPayroll = employees.reduce((sum, emp) => sum + (emp.salary?.monthlySalary || 0), 0);
+  const presentToday = 4; // Mock data
+  const attritionRate = 5; // Mock data
 
   return (
     <SidebarProvider>
@@ -22,7 +24,7 @@ export default function DashboardPage() {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Active Employees</CardTitle>
+                  <CardTitle className="text-sm font-medium">Total Employees</CardTitle>
                   <Users className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
@@ -31,6 +33,16 @@ export default function DashboardPage() {
                 </CardContent>
               </Card>
               <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">Today's Attendance</CardTitle>
+                  <UserCheck className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{presentToday} / {employees.length}</div>
+                  <p className="text-xs text-muted-foreground">95% present</p>
+                </CardContent>
+              </Card>
+               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Total Payroll (Monthly)</CardTitle>
                   <DollarSign className="h-4 w-4 text-muted-foreground" />
@@ -42,22 +54,12 @@ export default function DashboardPage() {
               </Card>
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">On Leave Today</CardTitle>
-                  <CalendarDays className="h-4 w-4 text-muted-foreground" />
+                  <CardTitle className="text-sm font-medium">Attrition Rate</CardTitle>
+                  <TrendingUp className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">3</div>
-                  <p className="text-xs text-muted-foreground">2 sick, 1 casual</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">New Hires (This Month)</CardTitle>
-                  <Briefcase className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">+2</div>
-                  <p className="text-xs text-muted-foreground">1 Engineer, 1 Designer</p>
+                  <div className="text-2xl font-bold">{attritionRate}%</div>
+                  <p className="text-xs text-muted-foreground">-1.2% from last month</p>
                 </CardContent>
               </Card>
             </div>
@@ -65,10 +67,10 @@ export default function DashboardPage() {
               <div className="xl:col-span-2 grid gap-6">
                   <Card>
                     <CardHeader>
-                      <CardTitle>Team Growth</CardTitle>
+                      <CardTitle>Department Headcount</CardTitle>
                     </CardHeader>
                     <CardContent className="pl-2">
-                      <TeamChart />
+                      <DepartmentHeadcountChart />
                     </CardContent>
                   </Card>
                   <Card>

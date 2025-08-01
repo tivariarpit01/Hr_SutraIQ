@@ -10,15 +10,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Menu, Mountain, Package2, Users, Calendar, PanelLeft } from 'lucide-react';
+import { Menu, Mountain, Package2, Users, Calendar, PanelLeft, Search, Bell, Wallet, BarChart, Settings } from 'lucide-react';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { SidebarTrigger } from '../ui/sidebar';
+import { Input } from '../ui/input';
 
 function getPageTitle(pathname: string): string {
   if (pathname === '/') return 'Dashboard';
   if (pathname.startsWith('/employees')) return 'Employees';
-  if (pathname.startsWith('/leave')) return 'Leave Management';
+  if (pathname.startsWith('/leave')) return 'Attendance';
+  if (pathname.startsWith('/salary')) return 'Salary & Accounts';
+  if (pathname.startsWith('/reports')) return 'Reports';
   return 'SutraHQ';
 }
 
@@ -65,15 +68,47 @@ export default function Header() {
                   className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
                 >
                    <Calendar className="h-5 w-5" />
-                  Leave
+                  Attendance
+                </Link>
+                <Link
+                  href="#"
+                  className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+                >
+                   <Wallet className="h-5 w-5" />
+                  Salary & Accounts
+                </Link>
+                <Link
+                  href="#"
+                  className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+                >
+                   <BarChart className="h-5 w-5" />
+                  Reports
+                </Link>
+                <Link
+                  href="#"
+                  className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+                >
+                   <Settings className="h-5 w-5" />
+                  Settings
                 </Link>
               </nav>
             </SheetContent>
           </Sheet>
-      <h1 className="text-xl font-semibold md:text-2xl">{pageTitle}</h1>
-      <div className="relative ml-auto flex-1 md:grow-0">
-        {/* Search could go here */}
+      <div className='hidden md:block'>
+        <h1 className="text-xl font-semibold md:text-2xl">{pageTitle}</h1>
       </div>
+      <div className="relative ml-auto flex-1 md:grow-0">
+        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+        <Input
+          type="search"
+          placeholder="Search..."
+          className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[336px]"
+        />
+      </div>
+      <Button variant="ghost" size="icon" className="rounded-full">
+        <Bell className="h-5 w-5" />
+        <span className="sr-only">Toggle notifications</span>
+      </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="icon" className="overflow-hidden rounded-full">

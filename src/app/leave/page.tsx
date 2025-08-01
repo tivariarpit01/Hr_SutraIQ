@@ -36,8 +36,8 @@ export default function LeavePage() {
             <CardHeader>
               <div className="flex items-center justify-between">
                   <div>
-                      <CardTitle>Leave Requests</CardTitle>
-                      <CardDescription>Track and manage all employee leave requests.</CardDescription>
+                      <CardTitle>Attendance & Leave</CardTitle>
+                      <CardDescription>Track and manage all employee leave requests and attendance.</CardDescription>
                   </div>
                   <LeaveRequestForm>
                       <Button>
