@@ -30,8 +30,10 @@ export default function DashboardPage() {
                     <Users className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{employees.length}</div>
-                    <p className="text-xs text-muted-foreground">+2 since last month</p>
+                    <div className="flex items-baseline gap-2">
+                      <div className="text-2xl font-bold">{employees.length}</div>
+                      <p className="text-xs text-muted-foreground">+2 since last month</p>
+                    </div>
                   </CardContent>
                  </Card>
                  <Card>
@@ -42,8 +44,10 @@ export default function DashboardPage() {
                     <UserCheck className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{presentToday} / {employees.length}</div>
-                    <p className="text-xs text-muted-foreground">95% present</p>
+                     <div className="flex items-baseline gap-2">
+                        <div className="text-2xl font-bold">{presentToday} / {employees.length}</div>
+                        <p className="text-xs text-muted-foreground">95% present</p>
+                    </div>
                   </CardContent>
                  </Card>
                  <Card>
@@ -54,8 +58,10 @@ export default function DashboardPage() {
                     <DollarSign className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">${totalPayroll.toLocaleString()}</div>
-                    <p className="text-xs text-muted-foreground">+5.2% from last month</p>
+                    <div className="flex items-baseline gap-2">
+                        <div className="text-2xl font-bold">${totalPayroll.toLocaleString()}</div>
+                        <p className="text-xs text-muted-foreground">+5.2% from last month</p>
+                    </div>
                   </CardContent>
                  </Card>
                  <Card>
@@ -66,8 +72,10 @@ export default function DashboardPage() {
                     <TrendingUp className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{attritionRate}%</div>
-                    <p className="text-xs text-muted-foreground">-1.2% from last month</p>
+                     <div className="flex items-baseline gap-2">
+                        <div className="text-2xl font-bold">{attritionRate}%</div>
+                        <p className="text-xs text-muted-foreground">-1.2% from last month</p>
+                    </div>
                   </CardContent>
                  </Card>
                </div>
