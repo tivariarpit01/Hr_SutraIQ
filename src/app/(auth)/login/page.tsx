@@ -11,7 +11,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -70,7 +69,7 @@ export default function LoginPage() {
           Enter your email below to login to your account.
         </CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-4">
+      <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <FormField
@@ -113,15 +112,13 @@ export default function LoginPage() {
             </Button>
           </form>
         </Form>
-      </CardContent>
-      <CardFooter>
         <div className="mt-4 text-center text-sm">
           Don't have an account?{" "}
           <Link href="/register" className="underline">
             Sign up
           </Link>
         </div>
-      </CardFooter>
+      </CardContent>
     </Card>
   );
 }
