@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Menu, Mountain, Package2, Search, User, Users, Calendar } from 'lucide-react';
+import { Menu, Mountain, Package2, Users, Calendar } from 'lucide-react';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
@@ -76,7 +76,7 @@ export default function Header() {
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="icon" className="overflow-hidden rounded-full">
             <Avatar>
-              <AvatarImage src="https://placehold.co/100x100.png" alt="@shadcn" />
+              <AvatarImage src="https://placehold.co/100x100.png" alt="@shadcn" data-ai-hint="person" />
               <AvatarFallback>DP</AvatarFallback>
             </Avatar>
           </Button>
