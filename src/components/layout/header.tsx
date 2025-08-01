@@ -104,10 +104,10 @@ export default function Header() {
           <PanelLeft className="h-4 w-4" />
           <span className="sr-only">Toggle Menu</span>
         </Button>
-      <div className='hidden md:block'>
+      <div className="flex-1">
         <h1 className="text-xl font-semibold md:text-2xl">{pageTitle}</h1>
       </div>
-      <div className="relative ml-auto flex-1 md:grow-0">
+      <div className="relative flex-1 md:grow-0">
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
         <Input
           type="search"

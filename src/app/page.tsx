@@ -16,77 +16,85 @@ export default function DashboardPage() {
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full flex-col bg-muted/40">
+      <div className="flex min-h-screen w-full flex-col">
         <SidebarNav />
-        <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
+        <div className="flex flex-1 flex-col sm:pl-14">
            <Header />
-           <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8 lg:grid-cols-3 xl:grid-cols-3">
-            <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">
-              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-                <Card>
+           <main className="flex-1 items-start gap-4 p-4 sm:px-6 sm:py-6 md:gap-8 lg:grid-cols-3 xl:grid-cols-3">
+             <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">
+               <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle>Total Employees</CardTitle>
+                    <CardTitle className="text-sm font-medium">
+                      Total Employees
+                    </CardTitle>
                     <Users className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold">{employees.length}</div>
                     <p className="text-xs text-muted-foreground">+2 since last month</p>
                   </CardContent>
-                </Card>
-                <Card>
+                 </Card>
+                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle>Today's Attendance</CardTitle>
+                    <CardTitle className="text-sm font-medium">
+                      Today's Attendance
+                    </CardTitle>
                     <UserCheck className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold">{presentToday} / {employees.length}</div>
                     <p className="text-xs text-muted-foreground">95% present</p>
                   </CardContent>
-                </Card>
-                <Card>
+                 </Card>
+                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle>Total Payroll (Monthly)</CardTitle>
+                    <CardTitle className="text-sm font-medium">
+                      Total Payroll (Monthly)
+                    </CardTitle>
                     <DollarSign className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold">${totalPayroll.toLocaleString()}</div>
                     <p className="text-xs text-muted-foreground">+5.2% from last month</p>
                   </CardContent>
-                </Card>
-                <Card>
+                 </Card>
+                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle>Attrition Rate</CardTitle>
+                    <CardTitle className="text-sm font-medium">
+                      Attrition Rate
+                    </CardTitle>
                     <TrendingUp className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold">{attritionRate}%</div>
                     <p className="text-xs text-muted-foreground">-1.2% from last month</p>
                   </CardContent>
-                </Card>
-              </div>
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                <Card className="xl:col-span-1">
+                 </Card>
+               </div>
+               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                 <Card className="xl:col-span-1">
                   <CardHeader>
                     <CardTitle>Department Headcount</CardTitle>
                   </CardHeader>
                   <CardContent className="pl-2">
                     <DepartmentHeadcountChart />
                   </CardContent>
-                </Card>
-                <Card>
+                 </Card>
+                 <Card>
                   <CardHeader>
                     <CardTitle>Weekly Attendance</CardTitle>
                   </CardHeader>
                   <CardContent className="pl-2">
                     <AttendanceChart />
                   </CardContent>
-                </Card>
-              </div>
-            </div>
-            <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-1">
-              <AIInsights employees={employees} />
-            </div>
-          </main>
+                 </Card>
+               </div>
+             </div>
+             <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-1">
+               <AIInsights employees={employees} />
+             </div>
+           </main>
         </div>
       </div>
     </SidebarProvider>

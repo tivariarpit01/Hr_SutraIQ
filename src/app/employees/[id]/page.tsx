@@ -19,7 +19,7 @@ export default function EmployeeProfilePage({ params }: { params: { id: string }
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full flex-col bg-muted/40">
+      <div className="flex min-h-screen w-full flex-col">
         <SidebarNav />
         <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
            <Header />
@@ -91,6 +91,7 @@ export default function EmployeeProfilePage({ params }: { params: { id: string }
                                 <div key={i}>
                                     <p className="font-semibold">{edu.degree}</p>
                                     <p className="text-sm text-muted-foreground">{edu.institution}, {edu.year}</p>
+
                                 </div>
                             ))}
                         </CardContent>
