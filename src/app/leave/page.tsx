@@ -46,6 +46,7 @@ export default function LeavePage() {
               <TableHead>Employee</TableHead>
               <TableHead>Dates</TableHead>
               <TableHead className="hidden md:table-cell">Type</TableHead>
+              <TableHead className="hidden lg:table-cell">Reason</TableHead>
               <TableHead>Status</TableHead>
             </TableRow>
           </TableHeader>
@@ -57,6 +58,7 @@ export default function LeavePage() {
                   {format(new Date(request.startDate), 'MMM d, yyyy')} - {format(new Date(request.endDate), 'MMM d, yyyy')}
                 </TableCell>
                 <TableCell className="hidden md:table-cell">{request.leaveType}</TableCell>
+                <TableCell className="hidden lg:table-cell max-w-xs truncate">{request.reason}</TableCell>
                 <TableCell>
                   <Badge className={getBadgeVariant(request.status)}>
                     {request.status}
