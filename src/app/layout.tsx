@@ -15,6 +15,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -23,13 +24,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider>
-          <SidebarNav />
-          <main className="flex flex-1 flex-col bg-background md:pl-[var(--sidebar-width-icon)]">
-              <Header />
-              <div className="flex-1 p-4 md:p-6">{children}</div>
-          </main>
-        </SidebarProvider>
+        {children}
         <Toaster />
       </body>
     </html>

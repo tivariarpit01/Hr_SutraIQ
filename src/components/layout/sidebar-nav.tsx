@@ -22,7 +22,7 @@ const SidebarNav = () => {
   ];
   
   return (
-    <Sidebar side="left" variant="sidebar" collapsible="icon" className="group/sidebar hidden peer-data-[variant=inset]:rounded-xl md:flex">
+    <Sidebar side="left" variant="sidebar" collapsible="icon" className="group/sidebar hidden peer-data-[variant=inset]:rounded-xl md:flex data-[state=collapsed]:hidden sm:data-[state=collapsed]:flex">
       <SidebarHeader>
         <Link href="/" className="flex items-center gap-2">
             <Mountain className="h-6 w-6 text-primary" />
@@ -33,11 +33,11 @@ const SidebarNav = () => {
       <SidebarMenu className="flex-1">
         {menuItems.map(({ href, label, icon: Icon }) => (
           <SidebarMenuItem key={href}>
-            <SidebarMenuButton
-              asChild
-              isActive={pathname === href}
-              tooltip={{ children: label, side: 'right' }}
-            >
+             <SidebarMenuButton
+                asChild
+                isActive={pathname === href}
+                tooltip={{ children: label, side: 'right' }}
+              >
               <Link href={href}>
                 <Icon className="size-5" />
                 <span>{label}</span>

@@ -6,6 +6,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { LeaveRequestForm } from '@/components/leave/leave-request-form';
+import { SidebarProvider } from '@/components/ui/sidebar';
+import SidebarNav from '@/components/layout/sidebar-nav';
+import Header from '@/components/layout/header';
 
 export default function LeavePage() {
   const leaveRequests = getLeaveRequests();
@@ -24,51 +27,59 @@ export default function LeavePage() {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between">
-            <div>
-                <CardTitle>Leave Requests</CardTitle>
-                <CardDescription>Track and manage all employee leave requests.</CardDescription>
-            </div>
-            <LeaveRequestForm>
-                <Button>
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Request Leave
-                </Button>
-            </LeaveRequestForm>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Employee</TableHead>
-              <TableHead>Dates</TableHead>
-              <TableHead className="hidden md:table-cell">Type</TableHead>
-              <TableHead className="hidden lg:table-cell">Reason</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {leaveRequests.map((request) => (
-              <TableRow key={request.id}>
-                <TableCell className="font-medium">{request.employeeName}</TableCell>
-                <TableCell>
-                  {format(new Date(request.startDate), 'MMM d, yyyy')} - {format(new Date(request.endDate), 'MMM d, yyyy')}
-                </TableCell>
-                <TableCell className="hidden md:table-cell">{request.leaveType}</TableCell>
-                <TableCell className="hidden lg:table-cell max-w-xs truncate">{request.reason}</TableCell>
-                <TableCell>
-                  <Badge className={getBadgeVariant(request.status)}>
-                    {request.status}
-                  </Badge>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-    </Card>
+    <SidebarProvider>
+      <div className="flex min-h-screen w-full flex-col bg-muted/40">
+        <SidebarNav />
+        <main className="flex flex-1 flex-col gap-4 p-4 sm:px-6 sm:py-0 md:gap-8 lg:pl-72">
+          <Header />
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                  <div>
+                      <CardTitle>Leave Requests</CardTitle>
+                      <CardDescription>Track and manage all employee leave requests.</CardDescription>
+                  </div>
+                  <LeaveRequestForm>
+                      <Button>
+                          <PlusCircle className="mr-2 h-4 w-4" />
+                          Request Leave
+                      </Button>
+                  </LeaveRequestForm>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Employee</TableHead>
+                    <TableHead>Dates</TableHead>
+                    <TableHead className="hidden md:table-cell">Type</TableHead>
+                    <TableHead>Reason</TableHead>
+                    <TableHead>Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {leaveRequests.map((request) => (
+                    <TableRow key={request.id}>
+                      <TableCell className="font-medium">{request.employeeName}</TableCell>
+                      <TableCell>
+                        {format(new Date(request.startDate), 'MMM d, yyyy')} - {format(new Date(request.endDate), 'MMM d, yyyy')}
+                      </TableCell>
+                      <TableCell className="hidden md:table-cell">{request.leaveType}</TableCell>
+                      <TableCell className="max-w-xs truncate">{request.reason}</TableCell>
+                      <TableCell>
+                        <Badge className={getBadgeVariant(request.status)}>
+                          {request.status}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </main>
+      </div>
+    </SidebarProvider>
   );
 }
