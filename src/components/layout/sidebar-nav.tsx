@@ -11,10 +11,14 @@ import {
   SidebarMenuButton,
   SidebarFooter,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, Users, Calendar, Settings, LifeBuoy, LogOut, Mountain, Wallet, BarChart } from 'lucide-react';
+import { LayoutDashboard, Users, Calendar, Settings, LifeBuoy, LogOut, Mountain, Wallet, BarChart, ChevronDown } from 'lucide-react';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
 
 const SidebarNav = () => {
   const pathname = usePathname();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const menuItems = [
     { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -51,26 +55,37 @@ const SidebarNav = () => {
       </SidebarMenu>
 
       <SidebarFooter>
-        <SidebarMenu>
-            <SidebarMenuItem>
-                 <SidebarMenuButton tooltip={{ children: 'Settings', side: 'right' }}>
-                    <Settings className="size-5" />
-                    <span>Settings</span>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-                 <SidebarMenuButton tooltip={{ children: 'Help', side: 'right' }}>
-                    <LifeBuoy className="size-5" />
-                    <span>Help</span>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-                <SidebarMenuButton tooltip={{ children: 'Logout', side: 'right' }}>
-                    <LogOut className="size-5" />
-                    <span>Logout</span>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
-        </SidebarMenu>
+         <Collapsible open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <CollapsibleTrigger asChild>
+                         <SidebarMenuButton tooltip={{ children: 'Settings', side: 'right' }} className="w-full justify-between">
+                            <div className="flex items-center gap-2">
+                                <Settings className="size-5" />
+                                <span>Settings</span>
+                            </div>
+                            <ChevronDown className={cn("size-4 transition-transform", isSettingsOpen && "rotate-180")} />
+                        </SidebarMenuButton>
+                    </CollapsibleTrigger>
+                </SidebarMenuItem>
+                 <CollapsibleContent>
+                    <SidebarMenu className="pl-6 pt-1">
+                         <SidebarMenuItem>
+                             <SidebarMenuButton tooltip={{ children: 'Help', side: 'right' }} variant="ghost" size="sm">
+                                <LifeBuoy className="size-5" />
+                                <span>Help</span>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton tooltip={{ children: 'Logout', side: 'right' }} variant="ghost" size="sm">
+                                <LogOut className="size-5" />
+                                <span>Logout</span>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    </SidebarMenu>
+                </CollapsibleContent>
+            </SidebarMenu>
+        </Collapsible>
       </SidebarFooter>
     </Sidebar>
   );
