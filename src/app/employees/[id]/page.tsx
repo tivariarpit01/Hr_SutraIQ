@@ -1,4 +1,5 @@
 
+
 import { getEmployeeById } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -10,8 +11,9 @@ import { format } from 'date-fns';
 import SidebarNav from '@/components/layout/sidebar-nav';
 import Header from '@/components/layout/header';
 
-export default function EmployeeProfilePage({ params }: { params: { id: string } }) {
+export default function EmployeeProfilePage({ params, searchParams }: { params: { id: string }, searchParams: { tab: string } }) {
   const employee = getEmployeeById(params.id);
+  const defaultTab = searchParams.tab || 'profile';
 
   if (!employee) {
     notFound();
@@ -40,7 +42,7 @@ export default function EmployeeProfilePage({ params }: { params: { id: string }
                 </CardContent>
                 </Card>
 
-                <Tabs defaultValue="profile" className="mt-6">
+                <Tabs defaultValue={defaultTab} className="mt-6">
                 <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="profile">Profile Details</TabsTrigger>
                     <TabsTrigger value="financials">Salary & Financials</TabsTrigger>
