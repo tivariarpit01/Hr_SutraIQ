@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -216,7 +217,7 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
-        className={cn("hidden transition-all ease-in-out group-data-[collapsible=icon]:duration-300 md:block text-sidebar-foreground",
+        className={cn("transition-all ease-in-out group-data-[collapsible=icon]:duration-300 md:block text-sidebar-foreground",
         "group-data-[state=expanded]:w-[var(--sidebar-width)]",
         "group-data-[state=collapsed]:w-[var(--sidebar-width-icon)]"
         )}

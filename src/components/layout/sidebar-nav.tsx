@@ -1,3 +1,4 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -24,7 +25,7 @@ const SidebarNav = () => {
   ];
   
   return (
-    <Sidebar className="hidden lg:flex">
+    <Sidebar>
       <SidebarHeader>
         <Link href="/" className="flex items-center gap-2">
             <Mountain className="h-6 w-6 text-primary" />
