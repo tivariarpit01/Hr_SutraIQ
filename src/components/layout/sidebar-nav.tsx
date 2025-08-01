@@ -33,15 +33,16 @@ const SidebarNav = () => {
       <SidebarMenu className="flex-1">
         {menuItems.map(({ href, label, icon: Icon }) => (
           <SidebarMenuItem key={href}>
-            <Link href={href} legacyBehavior passHref>
-              <SidebarMenuButton
-                isActive={pathname === href}
-                tooltip={{ children: label, side: 'right' }}
-              >
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === href}
+              tooltip={{ children: label, side: 'right' }}
+            >
+              <Link href={href}>
                 <Icon className="size-5" />
                 <span>{label}</span>
-              </SidebarMenuButton>
-            </Link>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         ))}
       </SidebarMenu>

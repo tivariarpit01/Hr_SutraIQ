@@ -36,17 +36,15 @@ export default function EmployeesPage() {
           </TableHeader>
           <TableBody>
             {employees.map((employee) => (
-              <TableRow key={employee.id} className="cursor-pointer">
+              <TableRow key={employee.id}>
                 <TableCell>
-                    <Link href={`/employees/${employee.id}`} legacyBehavior>
-                        <a className="flex items-center gap-3 group">
-                            <Avatar>
-                                <AvatarImage src={employee.avatarUrl} alt={employee.fullName} data-ai-hint="profile picture" />
-                                <AvatarFallback>{employee.fullName.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                            <span className="font-medium group-hover:underline">{employee.fullName}</span>
-                        </a>
-                    </Link>
+                  <Link href={`/employees/${employee.id}`} className="flex items-center gap-3 group">
+                    <Avatar>
+                        <AvatarImage src={employee.avatarUrl} alt={employee.fullName} data-ai-hint="profile picture" />
+                        <AvatarFallback>{employee.fullName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <span className="font-medium group-hover:underline">{employee.fullName}</span>
+                  </Link>
                 </TableCell>
                 <TableCell>{employee.designation}</TableCell>
                 <TableCell className="hidden md:table-cell">{employee.department}</TableCell>
