@@ -2,56 +2,57 @@
 
 import * as React from 'react';
 import { Pie, PieChart, Cell } from 'recharts';
-import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from '@/components/ui/chart';
-import { getEmployees } from '@/lib/data';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartConfig } from '@/components/ui/chart';
 
-const departmentData = getEmployees().reduce((acc, employee) => {
-    acc[employee.department] = (acc[employee.department] || 0) + 1;
-    return acc;
-}, {} as Record<string, number>);
+// 1. Define the shape of the data the component will receive
+interface ChartData {
+  department: string;
+  count: number;
+}
+interface DepartmentHeadcountChartProps {
+  data: ChartData[];
+}
 
-const chartData = Object.entries(departmentData).map(([name, value]) => ({
-    name,
-    value,
-    fill: `hsl(var(--chart-${Object.keys(departmentData).indexOf(name) + 1}))`
-}));
-
+// A dynamic chart config can be useful, but a static one works too
 const chartConfig = {
-    value: {
-        label: 'Employees',
-    },
-    Engineering: {
-        label: 'Engineering',
-        color: 'hsl(var(--chart-1))',
-    },
-    Design: {
-        label: 'Design',
-        color: 'hsl(var(--chart-2))',
-    },
-    Marketing: {
-        label: 'Marketing',
-        color: 'hsl(var(--chart-3))',
-    },
-    HR: {
-        label: 'HR',
-        color: 'hsl(var(--chart-4))',
-    },
-    Sales: {
-        label: 'Sales',
-        color: 'hsl(var(--chart-5))',
-    }
-};
+  count: {
+    label: 'Employees',
+  },
+} satisfies ChartConfig;
 
-export default function DepartmentHeadcountChart() {
-  const id = React.useId()
+export default function DepartmentHeadcountChart({ data }: DepartmentHeadcountChartProps) {
+  // 2. Process the data from props, not from a mock function
+  const chartData = React.useMemo(() => {
+    // Generate a color for each department dynamically
+    return data.map((item, index) => ({
+      name: item.department,
+      value: item.count,
+      fill: `hsl(var(--chart-${index + 1}))`,
+    }));
+  }, [data]);
+
+  // Dynamically create chart config entries for the legend
+  const dynamicChartConfig = React.useMemo(() => {
+    const config: ChartConfig = {
+      value: { label: 'Employees' },
+    };
+    chartData.forEach((item) => {
+      config[item.name] = {
+        label: item.name,
+        color: item.fill,
+      };
+    });
+    return config;
+  }, [chartData]);
+
   return (
-    <ChartContainer config={chartConfig} className="min-h-[200px] w-full aspect-square">
+    <ChartContainer config={dynamicChartConfig} className="w-full h-[260px]">
         <PieChart>
-             <ChartTooltip content={<ChartTooltipContent nameKey="name" hideLabel />} />
-             <Pie data={chartData} dataKey="value" nameKey="name" innerRadius={60} outerRadius={80} cx="50%">
-                {chartData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.fill} />
-                ))}
+            <ChartTooltip content={<ChartTooltipContent nameKey="name" hideLabel />} />
+            <Pie data={chartData} dataKey="value" nameKey="name" innerRadius={60} outerRadius={80} cx="50%">
+              {chartData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={entry.fill} />
+              ))}
             </Pie>
             <ChartLegend
                 content={<ChartLegendContent nameKey="name" />}

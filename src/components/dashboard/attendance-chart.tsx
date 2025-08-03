@@ -3,15 +3,14 @@
 import { Line, LineChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
 
-const chartData = [
-  { day: 'Monday', attendance: 98 },
-  { day: 'Tuesday', attendance: 95 },
-  { day: 'Wednesday', attendance: 97 },
-  { day: 'Thursday', attendance: 92 },
-  { day: 'Friday', attendance: 88 },
-  { day: 'Saturday', attendance: 30 },
-  { day: 'Sunday', attendance: 10 },
-];
+// 1. Define the shape of the data the component will receive
+interface ChartData {
+  day: string;
+  attendance: number;
+}
+interface AttendanceChartProps {
+  data: ChartData[];
+}
 
 const chartConfig = {
   attendance: {
@@ -20,19 +19,17 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export default function AttendanceChart() {
+// 2. The component now accepts 'data' as a prop
+export default function AttendanceChart({ data }: AttendanceChartProps) {
   return (
-    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+    <ChartContainer config={chartConfig} className="w-full h-[260px]">
       <LineChart
         accessibilityLayer
-        data={chartData}
-        margin={{
-          left: 12,
-          right: 12,
-        }}
+        data={data} // 3. Use the 'data' from props instead of the old chartData constant
+        margin={{ left: 12, right: 12 }}
       >
         <CartesianGrid vertical={false} />
-         <YAxis domain={[0, 100]} tickFormatter={(value) => `${value}%`} />
+        <YAxis domain={[0, 100]} tickFormatter={(value) => `${value}%`} />
         <XAxis
           dataKey="day"
           tickLine={false}

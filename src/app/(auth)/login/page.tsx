@@ -41,24 +41,43 @@ export default function LoginPage() {
 
   const onSubmit = async (values: z.infer<typeof loginSchema>) => {
     setIsLoading(true);
-    // Mock API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // In a real app, you'd replace this with an actual API call
-    if (values.email === 'admin@sutrahq.com' && values.password === 'password') {
-       toast({
-        title: "Login Successful",
-        description: "Welcome back!",
+    try {
+      // 1. Call your internal Next.js API route
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(values),
       });
-      router.push('/');
-    } else {
-       toast({
-        title: "Login Failed",
-        description: "Invalid email or password.",
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // 2. Handle success
+        toast({
+          title: "Login Successful",
+          description: "Welcome back! Redirecting...",
+        });
+        router.push('/'); // Or '/employees'
+      } else {
+        // 3. Handle backend errors
+        toast({
+          title: "Login Failed",
+          description: data.message || "Invalid email or password.",
+          variant: 'destructive',
+        });
+      }
+    } catch (error) {
+      // 4. Handle network or other unexpected errors
+      toast({
+        title: "An Error Occurred",
+        description: "Could not connect to the server. Please try again.",
         variant: 'destructive',
       });
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   return (
@@ -114,7 +133,7 @@ export default function LoginPage() {
         </Form>
         <div className="mt-4 text-center text-sm">
           Don't have an account?{" "}
-          <Link href="/register" className="underline">
+          <Link href="*" className="underline">
             Sign up
           </Link>
         </div>

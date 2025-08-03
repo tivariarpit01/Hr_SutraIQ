@@ -1,6 +1,7 @@
-
 import Link from 'next/link';
-import { getEmployees } from '@/lib/data';
+import { cookies } from 'next/headers';
+import api from '@/lib/api';
+import { Employee } from '@/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,16 +11,33 @@ import { PlusCircle } from 'lucide-react';
 import SidebarNav from '@/components/layout/sidebar-nav';
 import Header from '@/components/layout/header';
 import { format } from 'date-fns';
+// The SkillsInput import has been removed as it's not used here
 
-export default function EmployeesPage() {
-  const employees = getEmployees();
+async function fetchEmployees(): Promise<Employee[]> {
+  const token = (await cookies()).get('jwt_token')?.value;
+  if (!token) return [];
+
+  try {
+    const res = await api.get('/employees', {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    return res.data.data || [];
+    
+  } catch (error) {
+    console.error("Failed to fetch employees", error);
+    return [];
+  }
+}
+
+export default async function EmployeesPage() {
+  const employees = await fetchEmployees();
 
   return (
       <div className="flex min-h-screen w-full">
         <SidebarNav />
         <div className="flex flex-1 flex-col">
           <Header />
-           <main className="flex-1 items-start gap-4 p-4 sm:px-6 sm:py-4 md:gap-8">
+            <main className="flex-1 items-start gap-4 p-4 sm:px-6 sm:py-4 md:gap-8">
             <Card>
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -27,10 +45,12 @@ export default function EmployeesPage() {
                         <CardTitle>All Employees</CardTitle>
                         <CardDescription>Manage your team members and view their profiles.</CardDescription>
                     </div>
-                    <Button>
-                        <PlusCircle className="mr-2 h-4 w-4" />
-                        Add Employee
-                    </Button>
+                    <Link href="/employees/new">
+                      <Button>
+                          <PlusCircle className="mr-2 h-4 w-4" />
+                          Add Employee
+                      </Button>
+                    </Link>
                 </div>
               </CardHeader>
               <CardContent>
@@ -45,11 +65,11 @@ export default function EmployeesPage() {
                   </TableHeader>
                   <TableBody>
                     {employees.map((employee) => (
-                      <TableRow key={employee.id}>
+                      <TableRow key={employee._id}>
                         <TableCell>
-                          <Link href={`/employees/${employee.id}`} className="flex items-center gap-3 group">
+                          <Link href={`/employees/${employee._id}`} className="flex items-center gap-3 group">
                             <Avatar className="h-9 w-9">
-                                <AvatarImage src={employee.avatarUrl} alt={employee.fullName} data-ai-hint="profile picture" />
+                                <AvatarImage src={employee.avatarUrl} alt={employee.fullName} />
                                 <AvatarFallback>{employee.fullName.charAt(0)}</AvatarFallback>
                             </Avatar>
                             <div className="font-medium group-hover:underline">{employee.fullName}</div>
@@ -57,10 +77,10 @@ export default function EmployeesPage() {
                         </TableCell>
                         <TableCell>{employee.designation}</TableCell>
                         <TableCell className="hidden md:table-cell">
-                          {format(new Date(employee.dateOfJoining), 'MMM d, yyyy')}
+                          {employee.dateOfJoining ? format(new Date(employee.dateOfJoining), 'MMM d, yyyy') : 'N/A'}
                         </TableCell>
                         <TableCell>
-                          <Badge variant={employee.status === 'Active' ? 'default' : 'secondary'} className={employee.status === 'Active' ? 'bg-green-100 text-green-800 border-green-200' : 'bg-gray-100 text-gray-800 border-gray-200'}>
+                          <Badge variant={employee.status === 'Active' ? 'default' : 'secondary'}>
                             {employee.status}
                           </Badge>
                         </TableCell>
@@ -70,7 +90,7 @@ export default function EmployeesPage() {
                 </Table>
               </CardContent>
             </Card>
-           </main>
+            </main>
           </div>
       </div>
   );

@@ -1,124 +1,164 @@
-
-
-import { getEmployeeById } from '@/lib/data';
+import { cookies } from 'next/headers';
+import api from '@/lib/api';
+import { Employee } from '@/types';
 import { notFound } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Briefcase, Calendar, GraduationCap, Grip, Landmark, Mail, Phone, User, Wallet } from 'lucide-react';
+import { Calendar, User } from 'lucide-react';
 import { format } from 'date-fns';
 import SidebarNav from '@/components/layout/sidebar-nav';
 import Header from '@/components/layout/header';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import DeleteEmployeeButton from './delete-button';
 
-export default function EmployeeProfilePage({ params, searchParams }: { params: { id: string }, searchParams: { tab: string } }) {
-  const employee = getEmployeeById(params.id);
-  const defaultTab = searchParams.tab || 'profile';
+export default async function EmployeeProfilePage({ params }: { params: { id: string } }) {
+  const cookieStore = cookies() as any; // ✅ Safe here
+  const token = await cookies().get('jwt_token')?.value;
+
+  if (!token) {
+    notFound();
+  }
+
+  let employee: Employee | null = null;
+
+  try {
+    const res = await api.get(`/employees/${params.id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    employee = res.data.data;
+  } catch (error) {
+    console.error("❌ Failed to fetch employee:", error);
+    notFound(); // Optional: fail silently
+  }
 
   if (!employee) {
     notFound();
   }
 
   return (
-      <div className="flex min-h-screen w-full">
-        <SidebarNav />
-        <div className="flex flex-1 flex-col">
-           <Header />
-            <main className="flex-1 items-start gap-4 p-4 sm:px-6 sm:py-4 md:gap-8">
-                <Card>
-                <CardContent className="pt-6 flex flex-col md:flex-row items-center gap-6">
-                    <Avatar className="h-24 w-24">
-                    <AvatarImage src={employee.avatarUrl} alt={employee.fullName} data-ai-hint="profile picture" />
-                    <AvatarFallback>{employee.fullName.substring(0, 2)}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1 text-center md:text-left">
-                    <h1 className="text-2xl font-bold">{employee.fullName}</h1>
-                    <p className="text-muted-foreground">{employee.designation}</p>
-                    <div className="mt-2 flex items-center justify-center md:justify-start gap-2">
-                        <Badge variant="outline">{employee.department}</Badge>
-                        <Badge>{employee.workType}</Badge>
-                    </div>
-                    </div>
+    <div className="flex min-h-screen w-full">
+      <SidebarNav />
+      <div className="flex flex-1 flex-col">
+        <Header />
+        <main className="flex-1 items-start gap-4 p-4 sm:px-6 sm:py-4 md:gap-8">
+          <div className="flex justify-between items-center mb-4">
+            <h1 className="text-2xl font-bold">Employee Profile</h1>
+            <div className="flex gap-2">
+              <Link href={`/employees/${employee._id}/edit`}>
+                <Button variant="outline">Edit</Button>
+              </Link>
+              <DeleteEmployeeButton employeeId={employee._id} />
+            </div>
+          </div>
+
+          <Card>
+            <CardContent className="pt-6 flex flex-col md:flex-row items-center gap-6">
+              <Avatar className="h-24 w-24">
+                <AvatarImage src={employee.avatarUrl} alt={employee.fullName} />
+                <AvatarFallback>{employee.fullName.substring(0, 2).toUpperCase()}</AvatarFallback>
+              </Avatar>
+              <div className="flex-1 text-center md:text-left">
+                <h1 className="text-2xl font-bold">{employee.fullName}</h1>
+                <p className="text-muted-foreground">{employee.designation}</p>
+                <div className="mt-2 flex items-center justify-center md:justify-start gap-2">
+                  <Badge variant="outline">{employee.department}</Badge>
+                  <Badge>{employee.workType}</Badge>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Tabs defaultValue="profile" className="mt-6">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="profile">Profile Details</TabsTrigger>
+              <TabsTrigger value="financials">Salary & Financials</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="profile" className="mt-4 space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Job Details</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex items-center">
+                    <User className="w-4 h-4 mr-2 text-muted-foreground" />
+                    <span>Status: {employee.status}</span>
+                  </div>
+                  <div className="flex items-center">
+                    <Calendar className="w-4 h-4 mr-2 text-muted-foreground" />
+                    <span>Date of Joining: {format(new Date(employee.dateOfJoining), 'MMMM d, yyyy')}</span>
+                  </div>
                 </CardContent>
+              </Card>
+
+              {employee.skills?.length > 0 && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Skills</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-wrap gap-2">
+                    {employee.skills.map(skill => (
+                      <Badge key={skill} variant="secondary">
+                        {skill}
+                      </Badge>
+                    ))}
+                  </CardContent>
                 </Card>
+              )}
 
-                <Tabs defaultValue={defaultTab} className="mt-6">
-                <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="profile">Profile Details</TabsTrigger>
-                    <TabsTrigger value="financials">Salary & Financials</TabsTrigger>
-                </TabsList>
+              {employee.workHistory?.length > 0 && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Work History</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {employee.workHistory.map((job, index) => (
+                      <div key={index}>
+                        <p className="font-semibold">
+                          {job.jobTitle} at {job.company}
+                        </p>
+                        <p className="text-sm text-muted-foreground">{job.duration}</p>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              )}
 
-                <TabsContent value="profile" className="mt-4">
-                    <div className="grid gap-6 lg:grid-cols-3">
-                    <div className="lg:col-span-2 space-y-6">
-                        <Card>
-                        <CardHeader><CardTitle>Job Details</CardTitle></CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="flex items-center"><Briefcase className="w-4 h-4 mr-2 text-muted-foreground" /> <span>Reporting Manager: {employee.reportingManager}</span></div>
-                            <div className="flex items-center"><Calendar className="w-4 h-4 mr-2 text-muted-foreground" /> <span>Date of Joining: {format(new Date(employee.dateOfJoining), 'MMMM d, yyyy')}</span></div>
-                        </CardContent>
-                        </Card>
-                        <Card>
-                        <CardHeader><CardTitle>Skills & Expertise</CardTitle></CardHeader>
-                        <CardContent className="flex flex-wrap gap-2">
-                            {employee.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
-                        </CardContent>
-                        </Card>
-                    </div>
+              {employee.education?.length > 0 && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Education</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {employee.education.map((edu, index) => (
+                      <div key={index}>
+                        <p className="font-semibold">{edu.degree}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {edu.institution}, {edu.year}
+                        </p>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              )}
+            </TabsContent>
 
-                    <div className="lg:col-span-1 space-y-6">
-                        <Card>
-                        <CardHeader><CardTitle>Work History</CardTitle></CardHeader>
-                        <CardContent className="space-y-4">
-                            {employee.workHistory.map((job, index) => (
-                                <div key={index} className="flex gap-4">
-                                    <div className="flex flex-col items-center">
-                                        <div className="h-4 w-4 rounded-full bg-primary"></div>
-                                        {index < employee.workHistory.length - 1 && <div className="w-px h-full bg-border"></div>}
-                                    </div>
-                                    <div>
-                                        <p className="font-semibold">{job.role}</p>
-                                        <p className="text-sm text-muted-foreground">{job.team}</p>
-                                        <p className="text-xs text-muted-foreground">{format(new Date(job.startDate), 'MMM yyyy')} - {job.endDate ? format(new Date(job.endDate), 'MMM yyyy') : 'Present'}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </CardContent>
-                        </Card>
-                        <Card>
-                        <CardHeader><CardTitle>Education</CardTitle></CardHeader>
-                        <CardContent className="space-y-2">
-                            {employee.education.map((edu, i) => (
-                                <div key={i}>
-                                    <p className="font-semibold">{edu.degree}</p>
-                                    <p className="text-sm text-muted-foreground">{edu.institution}, {edu.year}</p>
-
-                                </div>
-                            ))}
-                        </CardContent>
-                        </Card>
-                    </div>
-                    </div>
-                </TabsContent>
-
-                <TabsContent value="financials" className="mt-4">
-                    <Card>
-                    <CardHeader><CardTitle>Salary & Bank Information</CardTitle></CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="flex items-center"><Wallet className="w-4 h-4 mr-2 text-muted-foreground" /> <span>Monthly Salary: <strong>${employee.salary?.monthlySalary.toLocaleString()}</strong></span></div>
-                        <div className="flex items-center"><Grip className="w-4 h-4 mr-2 text-muted-foreground" /> <span>Payment Status: <Badge variant={employee.salary?.paymentStatus === 'Paid' ? 'default' : 'destructive'} className={employee.salary?.paymentStatus === 'Paid' ? 'bg-green-500 hover:bg-green-600' : ''}>{employee.salary?.paymentStatus}</Badge></span></div>
-                        <div className="pt-4">
-                        <h4 className="font-semibold mb-2">Bank Details</h4>
-                        {employee.salary?.bankDetails?.accountNo && <div className="flex items-center"><Landmark className="w-4 h-4 mr-2 text-muted-foreground" /> <span>Account No: {employee.salary.bankDetails.accountNo}</span></div>}
-                        {employee.salary?.bankDetails?.ifsc && <div className="flex items-center"><Briefcase className="w-4 h-4 mr-2 text-muted-foreground" /> <span>IFSC: {employee.salary.bankDetails.ifsc}</span></div>}
-                        {employee.salary?.bankDetails?.upi && <div className="flex items-center"><Mail className="w-4 h-4 mr-2 text-muted-foreground" /> <span>UPI: {employee.salary.bankDetails.upi}</span></div>}
-                        </div>
-                    </CardContent>
-                    </Card>
-                </TabsContent>
-                </Tabs>
-            </main>
-        </div>
+            <TabsContent value="financials" className="mt-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Salary & Bank Information</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>Financial details will be connected next.</p>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </main>
       </div>
+    </div>
   );
 }

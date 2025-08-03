@@ -1,4 +1,3 @@
-
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -28,6 +27,9 @@ const SidebarNav = () => {
     { href: '/reports', label: 'Reports', icon: BarChart },
   ];
   
+  // Helper to check if a settings-related path is active
+  const isSettingsActive = pathname.startsWith('/settings') || pathname === '/help';
+
   return (
     <Sidebar>
       <SidebarHeader>
@@ -40,11 +42,11 @@ const SidebarNav = () => {
       <SidebarMenu className="flex-1">
         {menuItems.map(({ href, label, icon: Icon }) => (
           <SidebarMenuItem key={href}>
-             <SidebarMenuButton
-                asChild
-                isActive={pathname === href}
-                tooltip={{ children: label, side: 'right' }}
-              >
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === href}
+              tooltip={{ children: label, side: 'right' }}
+            >
               <Link href={href}>
                 <Icon className="size-5" />
                 <span>{label}</span>
@@ -55,38 +57,56 @@ const SidebarNav = () => {
       </SidebarMenu>
 
       <SidebarFooter>
-         <Collapsible open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
-            <SidebarMenu>
-                <SidebarMenuItem>
-                    <CollapsibleTrigger asChild>
-                         <SidebarMenuButton tooltip={{ children: 'Settings', side: 'right' }} className="w-full justify-between">
-                            <div className="flex items-center gap-2">
-                                <Settings className="size-5" />
-                                <span>Settings</span>
-                            </div>
-                            <ChevronDown className={cn("size-4 transition-transform", isSettingsOpen && "rotate-180")} />
-                        </SidebarMenuButton>
-                    </CollapsibleTrigger>
-                </SidebarMenuItem>
-                 <CollapsibleContent>
-                    <SidebarMenu className="pl-6 pt-1">
-                         <SidebarMenuItem>
-                             <SidebarMenuButton tooltip={{ children: 'Help', side: 'right' }} variant="ghost" size="sm">
-                                <LifeBuoy className="size-5" />
-                                <span>Help</span>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
-                        <SidebarMenuItem>
-                            <SidebarMenuButton tooltip={{ children: 'Logout', side: 'right' }} variant="ghost" size="sm">
-                                <LogOut className="size-5" />
-                                <span>Logout</span>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
-                    </SidebarMenu>
-                </CollapsibleContent>
-            </SidebarMenu>
-        </Collapsible>
-      </SidebarFooter>
+  <SidebarMenu>
+    <Collapsible open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+      <SidebarMenuItem>
+        <CollapsibleTrigger asChild>
+          <SidebarMenuButton
+            tooltip={{ children: 'Settings', side: 'right' }}
+            className="w-full justify-between"
+            isActive={isSettingsActive}
+          >
+            <div className="flex items-center gap-2">
+              <Settings className="size-5" />
+              <span>Settings</span>
+            </div>
+            <ChevronDown className={cn("size-4 transition-transform", isSettingsOpen && "rotate-180")} />
+          </SidebarMenuButton>
+        </CollapsibleTrigger>
+      </SidebarMenuItem>
+      
+      <CollapsibleContent>
+        <SidebarMenu className="pl-6 pt-1">
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              asChild
+              tooltip={{ children: 'Help', side: 'right' }}
+              // variant="ghost"  <-- YEH LINE HATA DEIN
+              size="sm"
+              isActive={pathname === '/help'}
+            >
+              <Link href="/help">
+                <LifeBuoy className="size-5" />
+                <span>Help</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              tooltip={{ children: 'Logout', side: 'right' }}
+              // variant="ghost"  <-- YEH LINE BHI HATA DEIN
+              size="sm"
+              onClick={() => console.log('Logout clicked!')}
+            >
+              <LogOut className="size-5" />
+              <span>Logout</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </CollapsibleContent>
+    </Collapsible>
+  </SidebarMenu>
+</SidebarFooter>    
     </Sidebar>
   );
 };

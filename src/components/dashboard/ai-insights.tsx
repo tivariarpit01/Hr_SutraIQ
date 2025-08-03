@@ -40,7 +40,7 @@ export default function AIInsights({ employees }: { employees: Employee[] }) {
       return;
     }
     if (usedModules.length === 0) {
-       toast({ title: 'Error', description: 'Please select at least one app module.', variant: 'destructive' });
+        toast({ title: 'Error', description: 'Please select at least one app module.', variant: 'destructive' });
       return;
     }
 
@@ -80,7 +80,8 @@ export default function AIInsights({ employees }: { employees: Employee[] }) {
               </SelectTrigger>
               <SelectContent>
                 {employees.map((emp) => (
-                  <SelectItem key={emp.id} value={emp.id}>{emp.fullName}</SelectItem>
+                  // FIX: Use emp._id instead of emp.id
+                  <SelectItem key={emp._id} value={emp._id}>{emp.fullName}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -92,8 +93,8 @@ export default function AIInsights({ employees }: { employees: Employee[] }) {
                 <div key={mod.id} className="flex items-center space-x-2">
                   <Checkbox
                     id={mod.id}
-                    checked={usedModules.includes(mod.label)}
-                    onCheckedChange={() => handleModuleChange(mod.label)}
+                    checked={usedModules.includes(mod.id)}
+                    onCheckedChange={() => handleModuleChange(mod.id)}
                   />
                   <label htmlFor={mod.id} className="text-sm font-medium leading-none">
                     {mod.label}
@@ -106,19 +107,19 @@ export default function AIInsights({ employees }: { employees: Employee[] }) {
         <div className="flex-1 rounded-lg border border-dashed bg-secondary p-4 flex flex-col justify-center">
           
           {isLoading ? (
-             <div className="space-y-2">
+              <div className="space-y-2">
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-5/6" />
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-4/6" />
               </div>
           ) : suggestions ? (
-             <div>
+              <div>
                 <h3 className="text-lg font-semibold mb-2">Suggestions</h3>
                 <ul className="space-y-2">
                 {suggestions.suggestions.map((s, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm">
-                    <Lightbulb className="h-4 w-4 mt-0.5 shrink-0 text-accent" />
+                    <Lightbulb className="h-4 w-4 mt-0.5 shrink-0 text-yellow-400" />
                     <span>{s}</span>
                     </li>
                 ))}

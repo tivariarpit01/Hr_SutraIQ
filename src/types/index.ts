@@ -1,24 +1,36 @@
+
 export type Employee = {
-  id: string;
+  _id: string;
   fullName: string;
   designation: string;
-  department: 'Engineering' | 'Design' | 'Marketing' | 'Sales' | 'HR';
+  department:'HR' | 'Engineering' | 'Sales' | 'Marketing' | 'Finance' | 'Operations' |'IT Support';
   dateOfJoining: string;
   workType: 'Full-time' | 'Part-time' | 'Contract';
   reportingManager: string;
   skills: string[];
-  education: { institution: string; degree: string; year: number }[];
-  workHistory: { role: string; team: string; startDate: string; endDate?: string }[];
+  education: { 
+    institution: string; 
+    degree: string; 
+    year: number 
+  }[];
+   workHistory: { 
+    company: string; 
+    jobTitle: string; 
+    duration: string 
+  }[];
   exitDate?: string;
   avatarUrl: string;
   status: 'Active' | 'Inactive';
   salary?: Salary;
 };
 
+
 export type Salary = {
+  _id: string;
+  employeeId: string;
   bankDetails: {
     upi?: string;
-    accountNo?: string;
+     accountNumber?: string;
     ifsc?: string;
   };
   monthlySalary: number;
@@ -28,9 +40,13 @@ export type Salary = {
 };
 
 export type LeaveRequest = {
-  id: string;
-  employeeId: string;
-  employeeName: string;
+  _id: string;
+  // FIX: employeeId is an object containing the employee's details
+  employeeId: {
+    _id: string;
+    fullName: string;
+  };
+  employeeName: string; // This can be removed if employeeId is always populated
   leaveType: 'Paid' | 'Casual' | 'Sick';
   startDate: string;
   endDate: string;
